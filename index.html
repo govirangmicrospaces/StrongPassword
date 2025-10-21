@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strong Password Generator</title>
+    <meta name="description" content="Generate secure passwords with customizable options">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <i data-feather="shield" class="header__icon" aria-hidden="true"></i>
+                <h1 class="header__title">Password Generator</h1>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <i data-feather="sun" class="theme-toggle__icon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="controls" aria-label="Password generation controls">
+            <div class="controls__container">
+                <h2 class="controls__title">Configure Your Password</h2>
+                
+                <!-- Faceted Navigation Filters -->
+                <div class="facets" role="navigation" aria-label="Password options">
+                    <div class="facet-group">
+                        <label class="facet-group__label">
+                            <i data-feather="sliders" class="facet-group__icon" aria-hidden="true"></i>
+                            Length
+                        </label>
+                        <div class="slider-container">
+                            <input type="range" id="lengthSlider" class="slider" min="8" max="128" value="16" 
+                                   aria-label="Password length">
+                            <output for="lengthSlider" class="slider__output">16</output>
+                        </div>
+                    </div>
+
+                    <div class="facet-group">
+                        <label class="facet-group__label">
+                            <i data-feather="type" class="facet-group__icon" aria-hidden="true"></i>
+                            Character Types
+                        </label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="uppercase" checked>
+                                <span class="checkbox-item__label">Uppercase (A-Z)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="lowercase" checked>
+                                <span class="checkbox-item__label">Lowercase (a-z)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="numbers" checked>
+                                <span class="checkbox-item__label">Numbers (0-9)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="symbols">
+                                <span class="checkbox-item__label">Symbols (!@#$)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="facet-group">
+                        <label class="facet-group__label">
+                            <i data-feather="settings" class="facet-group__icon" aria-hidden="true"></i>
+                            Advanced Options
+                        </label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="excludeSimilar">
+                                <span class="checkbox-item__label">Exclude Similar (0, O, l, I)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="excludeAmbiguous">
+                                <span class="checkbox-item__label">Exclude Ambiguous ({} [] () /\ ~ ,; .<>)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="generateBtn" aria-describedby="generateHelp">
+                    <i data-feather="refresh-cw" class="generate-btn__icon" aria-hidden="true"></i>
+                    Generate Password
+                </button>
+                <p id="generateHelp" class="sr-only">Click to generate a new password with selected options</p>
+            </div>
+        </section>
+
+        <!-- Card Grid for Generated Passwords -->
+        <section class="results" aria-label="Generated passwords">
+            <div class="results__container">
+                <h2 class="results__title">Generated Passwords</h2>
+                <div class="card-grid" id="cardGrid" role="region" aria-live="polite">
+                    <!-- Password cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading spinner for operations >1s -->
+    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+        <div class="spinner" aria-label="Generating password"></div>
+        <p class="loading-text">Generating secure password...</p>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
